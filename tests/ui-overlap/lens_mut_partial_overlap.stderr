@@ -1,0 +1,35 @@
+error[E0080]: evaluation panicked: flense: fields in a `LensMut` must not alias overlapping bytes
+ --> $RUST/core/src/panic.rs
+  |
+  |         $crate::panicking::panic_fmt($crate::const_format_args!($($t)+));
+  |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ evaluation of `<&mut S as flense::LensesMut<'_, (A, B)>>::lens_mut::{constant#0}` failed here
+  |
+ ::: src/lib.rs
+  |
+  | impl_lenses!(A, B);
+  | ------------------ in this macro invocation
+  |
+  = note: this error originates in the macro `$crate::panic::panic_2021` which comes from the expansion of the macro `impl_lenses` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+note: erroneous constant encountered
+ --> src/lib.rs
+  |
+  | /                 const {
+  | |                     assert!(
+  | |                         $crate::ranges_disjoint(&[$((
+  | |                             <T as Adapter<$ty>>::OFFSET,
+... |
+  | |                     );
+  | |                 }
+  | |_________________^
+...
+  |   impl_lenses!(A, B);
+  |   ------------------ in this macro invocation
+  |
+  = note: this note originates in the macro `impl_lenses` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+note: the above error was encountered while instantiating `fn <&mut S as LensesMut<'_, (A, B)>>::lens_mut`
+  --> tests/ui-overlap/lens_mut_partial_overlap.rs:36:35
+   |
+36 |     let _l: LensMut<'_, (A, B)> = (&mut s).lens_mut();
+   |                                   ^^^^^^^^^^^^^^^^^^^
