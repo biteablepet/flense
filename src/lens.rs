@@ -1,3 +1,9 @@
+//! Concrete lens definitions.
+
+#[expect(
+    clippy::module_inception,
+    reason = "hidden module used for organization"
+)]
 mod lens;
 mod lens_mut;
 mod lens_slice;

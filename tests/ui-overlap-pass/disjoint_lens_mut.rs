@@ -6,12 +6,7 @@
 //! by a `const { assert!(...) }` block. Post-monomorphization const errors
 //! are not surfaced by `cargo check` (rust-lang/rust#99682).
 
-use flense::{
-    Adapter,
-    Field,
-    LensMut,
-    LensesMut as _,
-};
+use flense::prelude::*;
 
 enum A {}
 impl Field for A {

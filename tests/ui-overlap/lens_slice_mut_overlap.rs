@@ -1,11 +1,6 @@
 //! Slice variant: mutable lens-slice with overlapping field byte ranges.
 
-use flense::{
-    Adapter,
-    Field,
-    LensSliceMut,
-    LensesSliceMut as _,
-};
+use flense::prelude::*;
 
 enum A {}
 impl Field for A {

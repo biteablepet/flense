@@ -3,12 +3,16 @@
 pub use crate::{
     Adapter,
     Field,
-    Lens,
-    LensMut,
-    LensSlice,
-    LensSliceMut,
-    Lenses,
-    LensesMut,
-    LensesSlice,
-    LensesSliceMut,
+    lens::{
+        Lens,
+        LensMut,
+        LensSlice,
+        LensSliceMut,
+    },
+    lenses::{
+        Lenses,
+        LensesMut,
+        LensesSlice,
+        LensesSliceMut,
+    },
 };

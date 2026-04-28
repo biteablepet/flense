@@ -1,11 +1,6 @@
 //! Partial overlap: field `B` starts mid-way through field `A`'s bytes.
 
-use flense::{
-    Adapter,
-    Field,
-    LensMut,
-    LensesMut as _,
-};
+use flense::prelude::*;
 
 enum A {}
 impl Field for A {

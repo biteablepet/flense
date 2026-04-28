@@ -1,12 +1,7 @@
 //! `(Position, Color)` both implement `Adapter` for `[f32; 3]` at offset 0,
 //! so a mutable lens over both would alias the same bytes.
 
-use flense::{
-    Adapter,
-    Field,
-    LensMut,
-    LensesMut as _,
-};
+use flense::prelude::*;
 
 enum Position {}
 impl Field for Position {
