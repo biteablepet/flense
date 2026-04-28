@@ -2,7 +2,7 @@ use core::ptr::NonNull;
 
 use crate::Field;
 
-/// Adapts flattened tuples into [`Cons`] chains as a [`ConsSet`].
+/// Adapts flattened tuples into chains as a [`ConsSet`].
 pub trait TupleSet: 'static + Sized {
     /// The same list but formed with [`ConsPtr`] chains.
     type ConsPtr: ConsSet;
@@ -10,7 +10,7 @@ pub trait TupleSet: 'static + Sized {
     type ConsSlice: ConsSet;
 }
 
-/// Adapts [`Cons`] chains into flattened tuples as a [`TupleSet`].
+/// Adapts chains into flattened tuples as a [`TupleSet`].
 pub trait ConsSet: Sized {
     type Head: Field;
     type Tail: ConsSet;
@@ -42,8 +42,6 @@ impl Field for Nil {
     type Type = Self;
 }
 
-pub trait Cons<Head, Tail> {}
-
 /// List construction through concatenation of pointers.
 pub struct ConsPtr<Head, Tail>(pub NonNull<Head::Type>, pub Tail)
 where
@@ -67,7 +65,6 @@ where
     Tail: Copy,
 {
 }
-impl<Head, Tail> Cons<Head, Tail> for ConsPtr<Head, Tail> where Head: Field {}
 
 /// List construction through concatenation of pointers and strides.
 pub struct ConsSlice<Head, Tail>(pub (NonNull<Head::Type>, usize), pub Tail)
@@ -91,7 +88,6 @@ where
     Tail: Copy,
 {
 }
-impl<Head, Tail> Cons<Head, Tail> for ConsSlice<Head, Tail> where Head: Field {}
 
 /// Assists with compile-time set-inclusion tests.
 ///

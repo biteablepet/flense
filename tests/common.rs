@@ -2,8 +2,9 @@
 
 #![allow(dead_code, missing_docs)]
 
-use flense::prelude::*;
 use std::mem;
+
+use flense::prelude::*;
 
 pub enum Position {}
 impl Field for Position {
