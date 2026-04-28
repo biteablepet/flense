@@ -25,9 +25,11 @@ pub use lens::{
 };
 pub mod prelude;
 
-use core::ptr::{
-    self,
-    NonNull,
+use core::{
+    ptr::{
+        self,
+        NonNull,
+    },
 };
 
 use crate::type_lists::{
@@ -282,14 +284,13 @@ pub const fn ranges_disjoint<const N: usize>(ranges: &[(usize, usize); N]) -> bo
     let mut i = 0;
     while i < N {
         let (a_off, a_size) = ranges[i];
-        let a_end = a_off + a_size;
+        let a = a_off..(a_off + a_size);
         let mut j = i + 1;
         while j < N {
             let (b_off, b_size) = ranges[j];
-            let b_end = b_off + b_size;
-            // Two half-open ranges [a_off, a_end) and [b_off, b_end) overlap
-            // iff a_off < b_end && b_off < a_end.
-            if a_off < b_end && b_off < a_end {
+            let b = b_off..(b_off + b_size);
+            // Two half-open ranges overlap iff a.start < b.end && b.start < a.end
+            if a.start < b.end && b.start < a.end {
                 return false;
             }
             j += 1;
