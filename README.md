@@ -2,7 +2,11 @@ Purpose-oriented lensing for Rust.
 
 <!-- [![crates.io](https://img.shields.io/crates/v/flense.svg)](https://crates.io/crates/flense) -->
 
+`flense` has no macros in client code, which can help improve readability. Creating a lens is simple: `some_data.lens()`. Type inference drives the creation of the correct lens through a [`frunk`](https://crates.io/crate/frunk)-inspired series of types. A future goal is the creation of a derive macro which can help remove the need to manually specify adapter implementations, though they will always be possible to implement on any type.
+
 Rather than focusing on accessing specific fields of specific structures, `flense` allows a sort of duck-typing for lenses, where you annotate purpose-oriented fields like `Position` or `Color` (or whatever you please!), then define how to adapt the data inside your structure into `flense`.
+
+Other lensing libraries can only lense the original structure and its original fields. You can still achieve that with `flense` by creating a `Field` for each structure `field`.
 
 <details>
 <summary>Example of adapting positions in 3D space, like from a Vertex.</summary>
@@ -86,3 +90,10 @@ fn main() {
 }
 ```
 </details>
+
+# Prior art, other lenses
+`flense` was heavily inspired by some work I've done in creating a sound wrapper for `meshoptimizer` (which will eventually be published). In doing so, I explored concepts used in [`terrors`](https://crates.io/crate/terrors) and [`frunk`](https://crates.io/crate/frunk).
+
+- [`grist_lens`](https://crates.io/crate/grist_lens) is another lens library which I saw the announcement of a few days before separating this one from my `meshoptimizer` wrapper, though I haven't used it. I did, however, read the author's [blog post](https://lambdalemon.gay/posts/grist-lens) going over the various lens options she has seen and used.
+- [`lens-rs`](https://crates.io/crate/lens-rs)
+- [`pl-lens`](https://crates.io/crate/pl-lens)

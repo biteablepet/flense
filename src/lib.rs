@@ -13,7 +13,6 @@
 #[cfg(test)]
 extern crate std;
 
-#[doc(hidden)]
 mod type_lists;
 
 pub mod lens;
